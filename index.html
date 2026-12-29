@@ -1,0 +1,27 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dominican Racing – Taller</title>
+<style>
+body{margin:0;background:#000;color:#fff;font:15px system-ui,sans-serif;color-scheme:dark}
+header{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:4px solid #d90f17}header b{margin-right:auto;font:italic 800 22px system-ui}
+button{padding:10px 16px;border-radius:6px;border:1px solid #666a76;background:#22242b;color:#fff;font-weight:700;cursor:pointer}button.r{background:#d90f17;border-color:#d90f17}
+main{max-width:900px;margin:auto;padding:20px}section,form{display:flex;flex-direction:column;gap:12px}.card{background:#131419;border:1px solid #3a3d47;border-radius:12px;padding:16px}
+label{display:flex;flex-direction:column;gap:5px;color:#b9bcc6}input,textarea{font:inherit;padding:10px;border-radius:6px;border:1px solid #3a3d47;background:#000;color:#fff}
+img{max-width:100%}[hidden]{display:none!important}
+</style></head><body>
+<header><b>DOMINICAN RACING</b><button data-v="inicio">Inicio</button><button data-v="aplicar">Aplicar</button><button data-v="reportar">Reportar</button><button data-v="ranking">Ranking</button><button data-v="staff">Staff</button></header>
+<main>
+<p id="msg" role="status"></p>
+<section id="inicio"><img src="logo.jpg" alt="Dominican Racing" style="max-width:520px;width:100%;margin:auto"></section>
+<section id="aplicar" hidden><h1>Solicitud de mecánico</h1><form id="fa" class="card">
+<label>Nombre y apellido<input name="nombre" required maxlength="80"></label><label>ID en el server<input name="idmta" required maxlength="20"></label><label>Usuario de Discord (debes estar en nuestro Discord y tener los privados abiertos)<input name="discord" required maxlength="40"></label>
+<div id="preg" style="display:contents"></div><button class="r">Enviar</button></form></section>
+<section id="reportar" hidden><h1>Reportar un mecánico</h1><form id="fr" class="card">
+<h3>Mecánico</h3><label>Nombre y apellido<input name="mNombre" required maxlength="80"></label><label>ID<input name="mId" required maxlength="20"></label><label>Usuario de Discord<input name="mDiscord" required maxlength="40"></label>
+<h3>Tus datos</h3><label>Nombre y apellido<input name="pNombre" required maxlength="80"></label><label>ID<input name="pId" required maxlength="20"></label><label>Usuario de Discord<input name="pDiscord" required maxlength="40"></label>
+<label>¿Qué pasó?<textarea name="texto" required maxlength="1000" rows="4"></textarea></label><label>Foto<input type="file" id="foto" accept="image/*"></label><label>Enlace del video o foto<input name="enlace" maxlength="300"></label><button class="r">Enviar reporte</button></form></section>
+<section id="ranking" hidden><h1>Ranking</h1><div id="rk"></div></section>
+<section id="staff" hidden><h1>Panel del staff</h1>
+<form id="login" class="card"><label>Correo<input name="correo" type="email" required></label><label>Contraseña<input name="clave" type="password" required></label><button class="r">Entrar</button></form>
+<div id="panel" hidden><h2>Aplicaciones</h2><section id="apps"></section><h2>Reportes</h2><section id="reps"></section>
+<h2>Preguntas (una por línea)</h2><textarea id="qs" rows="6" style="width:100%"></textarea><p><button id="gq" class="r">Guardar preguntas</button> <button id="salir">Cerrar sesión</button></p></div></section>
+</main><script type="module" src="app.js"></script></body></html>

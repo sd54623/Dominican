@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function admin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function t(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
+    match /aplicaciones/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nombre','idmta','discord','respuestas','estado','avisado','creado'])
+        && t(request.resource.data.nombre, 80) && t(request.resource.data.idmta, 20) && t(request.resource.data.discord, 40)
+        && request.resource.data.respuestas is list && request.resource.data.respuestas.size() <= 15
+        && request.resource.data.estado == 'pendiente' && request.resource.data.avisado == false;
+      allow read, update, delete: if admin();
+    }
+    match /reportes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['mNombre','mId','mDiscord','pNombre','pId','pDiscord','texto','enlace','foto','avisado','creado'])
+        && t(request.resource.data.texto, 1000) && t(request.resource.data.mNombre, 80) && t(request.resource.data.pNombre, 80)
+        && request.resource.data.enlace.size() <= 300 && request.resource.data.foto.size() < 900000
+        && request.resource.data.avisado == false;
+      allow read, delete: if admin();
+    }
+    match /config/{id} { allow read: if true; allow write: if admin(); }
+  }
+}
